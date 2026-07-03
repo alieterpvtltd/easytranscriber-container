@@ -1,0 +1,15 @@
+services:
+  transcriber:
+    build: .
+    image: local/easytranscriber:latest
+    working_dir: /workspace
+    volumes:
+      - ./audio:/workspace/audio
+      - ./output:/workspace/output
+      - ./models:/workspace/models
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_HOME: /workspace/models/huggingface
+      TORCH_HOME: /workspace/models/torch
+    # Uncomment this block on a host with NVIDIA Container Toolkit installed.
+    # gpus: all
